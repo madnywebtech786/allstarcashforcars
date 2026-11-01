@@ -67,7 +67,7 @@ function RegionBlock({ group, index }) {
 
 function CityCard({ location }) {
   return (
-    <div className="flex h-full items-center gap-3 rounded-2xl border border-navy-950/8 bg-white px-6 py-5">
+    <div className="flex h-full flex-col gap-3 rounded-2xl border border-navy-950/8 bg-white px-6 py-5 sm:flex-row sm:items-center">
       <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-navy-950/4 text-navy-500">
         <MapPin className="size-4" strokeWidth={1.75} />
       </span>
