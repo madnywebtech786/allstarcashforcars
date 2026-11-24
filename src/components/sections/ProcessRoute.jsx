@@ -57,12 +57,7 @@ export function ProcessRoute() {
           <RouteLine>
             <ol>
               {STEPS.map((step, i) => (
-                <RouteStop
-                  key={step.code}
-                  {...step}
-                  index={i}
-                  total={STEPS.length}
-                />
+                <RouteStop key={step.code} {...step} index={i} />
               ))}
             </ol>
           </RouteLine>

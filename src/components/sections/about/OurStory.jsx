@@ -18,10 +18,7 @@ export function OurStory() {
           {/* Case-file rail */}
           <Reveal variant="up" className="lg:w-40">
             <div className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-0">
-              <span className="relative flex size-2.5 shrink-0">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
-              </span>
+              <span className="flex size-2.5 shrink-0 rounded-full bg-accent" />
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500 lg:mt-4">
                 Case File
               </p>

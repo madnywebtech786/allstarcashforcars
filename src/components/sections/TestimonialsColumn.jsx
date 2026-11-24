@@ -1,41 +1,11 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 
-export function TestimonialsColumn({ className = "", reviews, duration = 18 }) {
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduceMotion(query.matches);
-    const handleChange = (e) => setReduceMotion(e.matches);
-    query.addEventListener("change", handleChange);
-    return () => query.removeEventListener("change", handleChange);
-  }, []);
-
-  if (reduceMotion) {
-    return (
-      <div className={`flex flex-col gap-4 ${className}`}>
-        {reviews.map((review, i) => (
-          <ReviewCard key={`${review.name}-${i}`} review={review} />
-        ))}
-      </div>
-    );
-  }
-
+export function TestimonialsColumn({ className = "", reviews }) {
   return (
-    <div className={`overflow-hidden ${className}`}>
-      <div
-        style={{ "--marquee-duration": `${duration}s` }}
-        className="flex flex-col gap-4 animate-marquee"
-      >
-        {[0, 1].map((loop) =>
-          reviews.map((review, i) => (
-            <ReviewCard key={`${loop}-${review.name}-${i}`} review={review} />
-          )),
-        )}
-      </div>
+    <div className={`flex flex-col gap-4 ${className}`}>
+      {reviews.map((review, i) => (
+        <ReviewCard key={`${review.name}-${i}`} review={review} />
+      ))}
     </div>
   );
 }

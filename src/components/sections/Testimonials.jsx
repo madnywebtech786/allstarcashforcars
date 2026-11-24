@@ -103,10 +103,10 @@ export function Testimonials() {
           </Reveal>
         </div>
 
-        <div className="relative mt-14 flex max-h-185 justify-center gap-4 overflow-hidden mask-[linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
-          <TestimonialsColumn reviews={firstColumn} duration={22} className="flex-1 sm:flex-none" />
-          <TestimonialsColumn reviews={secondColumn} duration={27} className="hidden flex-1 sm:flex sm:flex-none" />
-          <TestimonialsColumn reviews={thirdColumn} duration={24} className="hidden lg:block" />
+        <div className="relative mt-14 flex justify-center gap-4">
+          <TestimonialsColumn reviews={firstColumn} className="flex-1 sm:flex-none" />
+          <TestimonialsColumn reviews={secondColumn} className="hidden flex-1 sm:flex sm:flex-none" />
+          <TestimonialsColumn reviews={thirdColumn} className="hidden lg:block" />
         </div>
       </Container>
     </section>
