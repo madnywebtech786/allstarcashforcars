@@ -96,6 +96,11 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-body">
         <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){if(window.location.hash){var h=document.documentElement;h.classList.add("no-smooth-scroll");window.addEventListener("load",function(){setTimeout(function(){h.classList.remove("no-smooth-scroll");},100);});}})();`,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />

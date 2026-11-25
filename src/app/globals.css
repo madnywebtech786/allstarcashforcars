@@ -102,6 +102,21 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Suppresses the browser's own initial-load anchor jump from being animated.
+ * When a page is opened directly at a URL with a #hash, the browser performs
+ * its native scroll-into-view before React hydrates; with scroll-behavior:
+ * smooth active at that moment, that native jump gets animated too, so the
+ * page visibly glides to the section a couple of seconds after it loads
+ * instead of landing there immediately. The inline script in layout.js adds
+ * this class for one frame during that initial jump, then removes it so
+ * every later in-page navigation (nav links, footer links, jump-nav) still
+ * scrolls smoothly as intended.
+ */
+html.no-smooth-scroll {
+  scroll-behavior: auto;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
