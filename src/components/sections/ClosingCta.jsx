@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { QuoteForm } from "@/components/sections/QuoteForm";
 import { Phone, Mail, Clock, MapPin } from "lucide-react";
 
@@ -47,7 +46,7 @@ export function ClosingCta() {
       />
 
       <Container className="relative">
-        <Reveal variant="up" className="max-w-xl">
+        <div className="max-w-xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-400">
             Talk to Dispatch
           </p>
@@ -58,9 +57,9 @@ export function ClosingCta() {
             Call the desk, send your details, or fill out the intake form
             below, and a real person confirms every offer before pickup.
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal variant="up" delay={0.1} className="mt-14">
+        <div className="mt-14">
           <div className="overflow-hidden rounded-[28px] border border-line-onDark shadow-[0_40px_80px_-32px_rgba(10,19,48,0.5)] lg:grid lg:grid-cols-[0.85fr_1.15fr]">
             <div className="bg-white/4 p-8 sm:p-10 lg:p-11">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-amber-400">
@@ -103,7 +102,7 @@ export function ClosingCta() {
               <QuoteForm ticketNumber="AB-04522" bare />
             </div>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

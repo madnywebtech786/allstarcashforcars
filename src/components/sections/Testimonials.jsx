@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { TestimonialsColumn } from "@/components/sections/TestimonialsColumn";
 
 const REVIEWS = [
@@ -86,21 +85,21 @@ export function Testimonials() {
     <section className="bg-paper py-24 md:py-32">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
-          <Reveal variant="up" className="max-w-lg">
+          <div className="max-w-lg">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
               Customer Reviews
             </p>
             <h2 className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight text-navy-950 sm:text-[2.75rem]">
               What Our Customers Say
             </h2>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.1} className="max-w-sm">
+          <div className="max-w-sm">
             <p className="text-lg leading-relaxed text-slate-600">
               Real offers, real pickups, serving motorists across Calgary
               and Alberta.
             </p>
-          </Reveal>
+          </div>
         </div>
 
         <div className="relative mt-14 flex justify-center gap-4">

@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Check } from "lucide-react";
 import { VEHICLE_CATEGORIES, formatPriceRange } from "@/lib/purchases";
@@ -8,7 +7,7 @@ export function VehicleCatalog() {
   return (
     <section className="bg-paper py-24 md:py-32">
       <Container>
-        <Reveal variant="up" className="max-w-2xl">
+        <div className="max-w-2xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
             All Types of Vehicles Accepted
           </p>
@@ -21,13 +20,13 @@ export function VehicleCatalog() {
             not, damaged, old, or totaled, with towing included on
             every accepted sale.
           </p>
-        </Reveal>
+        </div>
 
         <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {VEHICLE_CATEGORIES.map((category, i) => (
-            <Reveal key={category.slug} variant="up" delay={(i % 3) * 0.06} duration={0.6} className="h-full">
+          {VEHICLE_CATEGORIES.map((category) => (
+            <div key={category.slug} className="h-full">
               <CategoryCard category={category} />
-            </Reveal>
+            </div>
           ))}
         </div>
       </Container>

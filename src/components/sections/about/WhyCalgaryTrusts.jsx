@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { Truck, Banknote, Recycle } from "lucide-react";
 
 const SERVICE_PILLARS = [
@@ -24,7 +23,7 @@ export function WhyCalgaryTrusts() {
   return (
     <section className="bg-paper py-24 md:py-32">
       <Container>
-        <Reveal variant="up" className="max-w-2xl">
+        <div className="max-w-2xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
             Why Calgary Trusts Junk4Car Calgary
           </p>
@@ -34,18 +33,18 @@ export function WhyCalgaryTrusts() {
             our promises. This approach supports clear, straightforward
             vehicle sales throughout Calgary and Alberta.
           </p>
-        </Reveal>
+        </div>
 
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {SERVICE_PILLARS.map((pillar, i) => (
-            <Reveal key={pillar.title} variant="up" delay={i * 0.08} duration={0.6}>
+          {SERVICE_PILLARS.map((pillar) => (
+            <div key={pillar.title}>
               <ServicePillarCard pillar={pillar} />
-            </Reveal>
+            </div>
           ))}
         </div>
 
         <div className="mt-16 grid grid-cols-1 gap-10 border-t border-navy-950/8 pt-14 lg:grid-cols-2 lg:gap-16">
-          <Reveal variant="up">
+          <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-navy-500">
               Automotive expertise
             </p>
@@ -59,9 +58,9 @@ export function WhyCalgaryTrusts() {
               prices and salvage values to ensure our offers reflect true
               market conditions.
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.08}>
+          <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-navy-500">
               Built around convenience
             </p>
@@ -74,16 +73,16 @@ export function WhyCalgaryTrusts() {
               payment processes, since when our tow truck arrives,
               you&rsquo;ll receive your cash immediately.
             </p>
-          </Reveal>
+          </div>
         </div>
 
-        <Reveal variant="up" delay={0.12}>
+        <div>
           <p className="mt-10 max-w-2xl border-t border-navy-950/8 pt-8 text-[15px] leading-relaxed text-slate-500">
             We serve Calgary and surrounding Alberta communities through an
             online request process. Use the secure contact form for
             questions, or submit the quote form for an offer.
           </p>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

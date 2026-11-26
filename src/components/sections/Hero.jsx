@@ -1,6 +1,5 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/animations/Reveal";
 import { QuoteForm } from "@/components/sections/QuoteForm";
 import { Phone } from "lucide-react";
 
@@ -32,30 +31,30 @@ export function Hero() {
       <Container className="relative pt-36 pb-20 md:pt-44 md:pb-28">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,600px)] lg:items-start lg:gap-12 xl:gap-16">
           <div className="max-w-xl">
-            <Reveal variant="fade" duration={0.6}>
+            <div>
               <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amber-400">
                 <span aria-hidden="true">🚗</span>
                 Calgary&rsquo;s Junk Car Buyers &amp; Towing Service
               </p>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.08} duration={0.8}>
+            <div>
               <h1 className="mt-6 font-display text-[2.75rem] font-semibold leading-[1.05] tracking-tight sm:text-[3.5rem] lg:text-[4rem]">
                 Get{" "}
                 <span className="text-accent">$300&ndash;$10,000</span>{" "}
                 Cash for Your Junk Car
               </h1>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.16} duration={0.8}>
+            <div>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-200">
                 Vehicle-specific offers. Towing included with an accepted
                 sale. Instant cash payment. Serving Calgary and 21 more
                 Alberta communities.
               </p>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.24} duration={0.8}>
+            <div>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Button as="a" href="#quote" variant="primary">
                   Get Instant Quote
@@ -65,9 +64,9 @@ export function Hero() {
                   (403) 402-0423
                 </Button>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.32} duration={0.8}>
+            <div>
               <dl className="mt-12 grid grid-cols-3 gap-3">
                 {TRUST_STRIP.map((item) => (
                   <div
@@ -83,19 +82,14 @@ export function Hero() {
                   </div>
                 ))}
               </dl>
-            </Reveal>
+            </div>
           </div>
 
-          <Reveal
-            variant="up"
-            delay={0.2}
-            duration={0.8}
-            className="justify-self-center lg:justify-self-end"
-          >
+          <div className="justify-self-center lg:justify-self-end">
             <div id="quote">
               <QuoteForm />
             </div>
-          </Reveal>
+          </div>
         </div>
       </Container>
     </section>

@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import {
   Banknote,
   Truck,
@@ -55,31 +54,27 @@ export function WhyChooseUs() {
     <section className="bg-paper py-24 md:py-32">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
-          <Reveal variant="up" className="max-w-lg">
+          <div className="max-w-lg">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
               Why Choose Us
             </p>
             <h2 className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight text-navy-950 sm:text-[2.75rem]">
               Calgary&rsquo;s Junk Car Buyers
             </h2>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.1} className="max-w-sm">
+          <div className="max-w-sm">
             <p className="text-lg leading-relaxed text-slate-600">
               Instant cash, towing included with an accepted sale, and a
               process built around your specific vehicle, not a flat rate.
             </p>
-          </Reveal>
+          </div>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {BENEFITS.map((benefit, i) => (
-            <Reveal
+          {BENEFITS.map((benefit) => (
+            <div
               key={benefit.index}
-              variant="up"
-              delay={i * 0.07}
-              duration={0.6}
-              amount={0.3}
               className={
                 benefit.featured
                   ? "sm:col-span-2 lg:col-span-1 lg:row-span-2"
@@ -89,7 +84,7 @@ export function WhyChooseUs() {
               }
             >
               <BenefitCard benefit={benefit} />
-            </Reveal>
+            </div>
           ))}
         </div>
       </Container>

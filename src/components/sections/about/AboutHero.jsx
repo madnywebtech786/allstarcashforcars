@@ -1,6 +1,5 @@
 import { Container } from "@/components/ui/Container";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
-import { Reveal } from "@/components/animations/Reveal";
 
 const BREADCRUMB_ITEMS = [
   { label: "Home", href: "/" },
@@ -26,31 +25,31 @@ export function AboutHero() {
       </div>
 
       <Container className="relative pt-32 pb-20 md:pt-40 md:pb-24">
-        <Reveal variant="fade" duration={0.6}>
+        <div>
           <Breadcrumb items={BREADCRUMB_ITEMS} />
-        </Reveal>
+        </div>
 
         <div className="mt-10 max-w-3xl">
-          <Reveal variant="up" delay={0.06} duration={0.8}>
+          <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-400">
               Est. Calgary, Alberta
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.12} duration={0.8}>
+          <div>
             <h1 className="mt-6 font-display text-[2.5rem] font-semibold leading-[1.08] tracking-tight sm:text-[3.25rem] lg:text-[3.75rem]">
               The Crew Behind Calgary&rsquo;s Junk Car Pickups
             </h1>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.2} duration={0.8}>
+          <div>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
               Junk4Car Calgary buys and tows junk, damaged, and
               non-running vehicles across Calgary and Alberta. Here&rsquo;s
               how we price offers, run pickups, and keep the process honest
               from first call to final payout.
             </p>
-          </Reveal>
+          </div>
         </div>
       </Container>
     </section>

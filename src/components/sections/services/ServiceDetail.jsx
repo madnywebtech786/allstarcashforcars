@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { Check } from "lucide-react";
 
 export function ServiceDetail({ service, index, total }) {
@@ -11,7 +10,7 @@ export function ServiceDetail({ service, index, total }) {
     <section id={service.id} className="scroll-mt-28 bg-paper py-16 md:py-20">
       <Container>
         {/* Manifest rule — files each service into the same ledger, echoes the About page's TransformationStrip */}
-        <Reveal variant="fade" duration={0.6} className="flex items-center gap-4">
+        <div className="flex items-center gap-4">
           <span className="font-mono text-[11px] tabular-nums text-slate-400">
             {num} / {String(total).padStart(2, "0")}
           </span>
@@ -19,14 +18,10 @@ export function ServiceDetail({ service, index, total }) {
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
             {service.code}
           </span>
-        </Reveal>
+        </div>
 
         <div className="mt-8 grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-8">
-          <Reveal
-            variant="up"
-            duration={0.8}
-            className={`relative ${imageOnRight ? "lg:order-2" : ""}`}
-          >
+          <div className={`relative ${imageOnRight ? "lg:order-2" : ""}`}>
             {/* Offset frame behind the photo — depth via layering, not shadow */}
             <div
               aria-hidden="true"
@@ -60,19 +55,19 @@ export function ServiceDetail({ service, index, total }) {
             >
               {service.code}
             </span>
-          </Reveal>
+          </div>
 
           <div className={imageOnRight ? "lg:order-1" : ""}>
-            <Reveal variant="up" delay={0.08}>
+            <div>
               <h2 className="max-w-lg font-display text-[2rem] font-semibold leading-[1.1] tracking-tight text-navy-950 sm:text-[2.5rem]">
                 {service.title}
               </h2>
               <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-slate-600">
                 {service.summary}
               </p>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.16}>
+            <div>
               <ul className="mt-8 space-y-0 divide-y divide-navy-950/6 border-t border-navy-950/6">
                 {service.points.map((point) => (
                   <li
@@ -86,7 +81,7 @@ export function ServiceDetail({ service, index, total }) {
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           </div>
         </div>
       </Container>

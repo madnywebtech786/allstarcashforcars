@@ -1,6 +1,5 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/animations/Reveal";
 import { Phone } from "lucide-react";
 
 export function NotSureCta() {
@@ -21,7 +20,7 @@ export function NotSureCta() {
       />
 
       <Container className="relative flex flex-col items-center text-center">
-        <Reveal variant="up" className="max-w-2xl">
+        <div className="max-w-2xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
             Not Sure Which Page?
           </p>
@@ -32,9 +31,9 @@ export function NotSureCta() {
             A city listing does not guarantee an immediate time slot, since
             dispatch confirms the pickup window.
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal variant="up" delay={0.12} className="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Button as="a" href="/#quote" variant="primary">
             Request an Offer
           </Button>
@@ -42,7 +41,7 @@ export function NotSureCta() {
             <Phone className="size-4" strokeWidth={2.25} />
             (403) 402-0423
           </Button>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

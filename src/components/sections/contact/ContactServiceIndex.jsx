@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { Users, Repeat, CircleDollarSign } from "lucide-react";
 
 const ENTRIES = [
@@ -27,20 +26,20 @@ export function ContactServiceIndex() {
   return (
     <section className="bg-paper py-24 md:py-32">
       <Container>
-        <Reveal variant="up" className="max-w-lg">
+        <div className="max-w-lg">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
             How Calgary Finds Us
           </p>
           <h2 className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight text-navy-950 sm:text-[2.75rem]">
             Different Search, Same Dispatch Desk
           </h2>
-        </Reveal>
+        </div>
 
         <div className="mt-14 overflow-hidden rounded-[22px] border border-navy-950/10 bg-white">
           {ENTRIES.map((entry, i) => (
-            <Reveal key={entry.code} variant="up" delay={i * 0.08} duration={0.6}>
+            <div key={entry.code}>
               <EntryRow entry={entry} last={i === ENTRIES.length - 1} />
-            </Reveal>
+            </div>
           ))}
         </div>
       </Container>

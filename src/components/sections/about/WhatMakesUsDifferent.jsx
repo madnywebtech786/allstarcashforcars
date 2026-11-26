@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { PrincipleCard } from "@/components/sections/about/PrincipleCard";
 
 const PRINCIPLES = [
@@ -25,34 +24,28 @@ export function WhatMakesUsDifferent() {
 
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
-          <Reveal variant="up" className="max-w-lg">
+          <div className="max-w-lg">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-400">
               What Makes Us Different
             </p>
             <h2 className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight sm:text-[2.75rem]">
               Where We&rsquo;re Headed, and What We Won&rsquo;t Bend On
             </h2>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.1} className="max-w-sm">
+          <div className="max-w-sm">
             <p className="text-lg leading-relaxed text-slate-300">
               One is a direction we&rsquo;re building toward. The other is
               a line we hold on every single call.
             </p>
-          </Reveal>
+          </div>
         </div>
 
         <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           {PRINCIPLES.map((principle, i) => (
-            <Reveal
-              key={principle.code}
-              variant="up"
-              delay={i * 0.1}
-              duration={0.6}
-              className="h-full"
-            >
+            <div key={principle.code} className="h-full">
               <PrincipleCard principle={principle} index={`0${i + 1}`} />
-            </Reveal>
+            </div>
           ))}
         </div>
       </Container>

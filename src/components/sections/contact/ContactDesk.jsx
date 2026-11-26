@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { QuoteForm } from "@/components/sections/QuoteForm";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 
@@ -38,7 +37,7 @@ export function ContactDesk() {
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
-            <Reveal variant="up">
+            <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
                 Dispatch Desk
               </p>
@@ -49,15 +48,15 @@ export function ContactDesk() {
                 Every channel below reaches the same desk, and a real
                 person confirms every offer before pickup.
               </p>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.1} className="mt-10 space-y-3">
+            <div className="mt-10 space-y-3">
               {CONTACT_CHANNELS.map((channel) => (
                 <ChannelRow key={channel.label} channel={channel} />
               ))}
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.16} className="mt-3">
+            <div className="mt-3">
               <div className="flex items-center gap-4 rounded-2xl border border-navy-950/8 bg-white px-6 py-5">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-navy-950/4 text-navy-800">
                   <Clock className="size-5" strokeWidth={1.75} />
@@ -71,9 +70,9 @@ export function ContactDesk() {
                   </p>
                 </div>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.2} className="mt-3">
+            <div className="mt-3">
               <div className="overflow-hidden rounded-2xl border border-navy-950/8">
                 <iframe
                   src={MAP_EMBED_SRC}
@@ -85,12 +84,12 @@ export function ContactDesk() {
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
-            </Reveal>
+            </div>
           </div>
 
-          <Reveal variant="up" delay={0.14} className="lg:justify-self-end">
+          <div className="lg:justify-self-end">
             <QuoteForm ticketNumber="AB-04523" />
-          </Reveal>
+          </div>
         </div>
       </Container>
     </section>

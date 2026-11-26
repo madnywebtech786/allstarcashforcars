@@ -1,6 +1,5 @@
 import { Container } from "@/components/ui/Container";
 import { Breadcrumb } from "@/components/navigation/Breadcrumb";
-import { Reveal } from "@/components/animations/Reveal";
 import { SERVICES } from "@/lib/services";
 
 const BREADCRUMB_ITEMS = [
@@ -27,33 +26,33 @@ export function ServicesHero() {
       </div>
 
       <Container className="relative pt-32 pb-20 md:pt-40 md:pb-24">
-        <Reveal variant="fade" duration={0.6}>
+        <div>
           <Breadcrumb items={BREADCRUMB_ITEMS} />
-        </Reveal>
+        </div>
 
         <div className="mt-10 max-w-3xl">
-          <Reveal variant="up" delay={0.06} duration={0.8}>
+          <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-400">
               What We Offer
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.12} duration={0.8}>
+          <div>
             <h1 className="mt-6 font-display text-[2.5rem] font-semibold leading-[1.08] tracking-tight sm:text-[3.25rem] lg:text-[3.75rem]">
               Junk Car Buying &amp; Towing Services
             </h1>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.2} duration={0.8}>
+          <div>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
               Professional junk car removal with instant cash payment in
               Calgary, Alberta. We buy all junk cars and include towing with
               every accepted sale, anywhere in Calgary.
             </p>
-          </Reveal>
+          </div>
         </div>
 
-        <Reveal variant="up" delay={0.28} duration={0.7}>
+        <div>
           <nav aria-label="Jump to service" className="mt-10 flex flex-wrap gap-2">
             {SERVICES.map((service) => (
               <a
@@ -68,7 +67,7 @@ export function ServicesHero() {
               </a>
             ))}
           </nav>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

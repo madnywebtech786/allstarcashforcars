@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { RouteLine } from "@/components/sections/RouteLine";
 import { RouteStop } from "@/components/sections/RouteStop";
 import { Phone, HandCoins, Truck, Wallet } from "lucide-react";
@@ -36,21 +35,21 @@ export function ProcessRoute() {
     <section className="bg-paper py-24 md:py-32">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
-          <Reveal variant="up" className="max-w-lg">
+          <div className="max-w-lg">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
               Simple Process
             </p>
             <h2 className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight text-navy-950 sm:text-[2.75rem]">
               Sell Your Junk Car in 4 Easy Steps
             </h2>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.1} className="max-w-sm">
+          <div className="max-w-sm">
             <p className="text-lg leading-relaxed text-slate-600">
               Get instant cash for your junk car today: fast, easy, and
               hassle-free from first call to final payout.
             </p>
-          </Reveal>
+          </div>
         </div>
 
         <div className="relative mx-auto mt-20 max-w-4xl">

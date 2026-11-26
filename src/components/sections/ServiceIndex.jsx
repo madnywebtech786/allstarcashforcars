@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { Banknote, Recycle, Wrench } from "lucide-react";
 
 const ENTRIES = [
@@ -28,29 +27,29 @@ export function ServiceIndex() {
     <section className="bg-paper py-24 md:py-32">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
-          <Reveal variant="up" className="max-w-lg">
+          <div className="max-w-lg">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
               Service Log
             </p>
             <h2 className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight text-navy-950 sm:text-[2.75rem]">
               Three Names, One Call to Us
             </h2>
-          </Reveal>
+          </div>
 
-          <Reveal variant="up" delay={0.1} className="max-w-sm">
+          <div className="max-w-sm">
             <p className="text-lg leading-relaxed text-slate-600">
               However you search for it, dispatch handles the request the
               same way: confirm the vehicle, confirm the offer, tow it
               out.
             </p>
-          </Reveal>
+          </div>
         </div>
 
         <div className="mt-14 overflow-hidden rounded-[22px] border border-navy-950/10 bg-white">
           {ENTRIES.map((entry, i) => (
-            <Reveal key={entry.code} variant="up" delay={i * 0.08} duration={0.6}>
+            <div key={entry.code}>
               <EntryRow entry={entry} last={i === ENTRIES.length - 1} />
-            </Reveal>
+            </div>
           ))}
         </div>
       </Container>

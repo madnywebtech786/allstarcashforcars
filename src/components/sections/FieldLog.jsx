@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 
 const SHOWCASE = [
   {
@@ -35,7 +34,7 @@ export function FieldLog() {
   return (
     <section className="bg-navy-950 py-24 text-paper md:py-32">
       <Container>
-        <Reveal variant="up" className="max-w-lg">
+        <div className="max-w-lg">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-400">
             See Us In Action
           </p>
@@ -46,17 +45,17 @@ export function FieldLog() {
             A real look at pickup day, from arrival to payout: footage from
             the field, not a studio.
           </p>
-        </Reveal>
+        </div>
 
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {SHOWCASE.map((item, i) => (
-            <Reveal key={item.tag} variant="up" duration={0.8} delay={i * 0.1}>
+          {SHOWCASE.map((item) => (
+            <div key={item.tag}>
               <ShowcasePanel item={item} />
-            </Reveal>
+            </div>
           ))}
         </div>
 
-        <Reveal variant="up" delay={0.2}>
+        <div>
           <div className="mt-4 rounded-[22px] border border-line-onDark bg-white/2 p-8 sm:p-9">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
               Field log &middot; Calgary route
@@ -84,7 +83,7 @@ export function FieldLog() {
               Alberta service areas.
             </p>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

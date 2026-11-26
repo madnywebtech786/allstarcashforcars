@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { SERVICES_FAQ } from "@/lib/services";
 
@@ -7,7 +6,7 @@ export function ServicesFaq() {
   return (
     <section className="bg-paper py-24 md:py-32">
       <Container>
-        <Reveal variant="up" className="max-w-lg">
+        <div className="max-w-lg">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
             FAQ
           </p>
@@ -18,11 +17,11 @@ export function ServicesFaq() {
             Everything you need to know about our junk car buying &amp;
             towing services.
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal variant="up" delay={0.1} className="mt-14">
+        <div className="mt-14">
           <FaqAccordion items={SERVICES_FAQ} />
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

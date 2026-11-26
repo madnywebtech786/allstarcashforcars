@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { MapPin } from "lucide-react";
 import { LOCATION_GROUPS } from "@/lib/locations";
 
@@ -7,7 +6,7 @@ export function RegionRoster() {
   return (
     <section className="bg-paper py-24 md:py-32">
       <Container>
-        <Reveal variant="up" className="max-w-lg">
+        <div className="max-w-lg">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500">
             Find Your Alberta Service Area
           </p>
@@ -18,7 +17,7 @@ export function RegionRoster() {
             Confirm your city when you request an offer, and dispatch
             handles the local vehicle-removal process from there.
           </p>
-        </Reveal>
+        </div>
 
         <div className="mt-16 space-y-14">
           {LOCATION_GROUPS.map((group, gi) => (
@@ -35,7 +34,7 @@ function RegionBlock({ group, index }) {
 
   return (
     <div id={id} className="scroll-mt-28">
-      <Reveal variant="up" className="flex items-center gap-4">
+      <div className="flex items-center gap-4">
         <span className="font-mono text-xs tabular-nums text-accent-hover">
           {String(index + 1).padStart(2, "0")}
         </span>
@@ -46,19 +45,16 @@ function RegionBlock({ group, index }) {
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400">
           {group.locations.length} areas
         </span>
-      </Reveal>
+      </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
         {group.locations.map((location, i) => (
-          <Reveal
+          <div
             key={location.slug}
-            variant="up"
-            delay={i * 0.03}
-            duration={0.5}
             className="min-w-[calc(50%-0.375rem)] flex-1 sm:min-w-[calc(33.333%-0.5rem)] lg:min-w-[calc(25%-0.5625rem)]"
           >
             <CityCard location={location} />
-          </Reveal>
+          </div>
         ))}
       </div>
     </div>

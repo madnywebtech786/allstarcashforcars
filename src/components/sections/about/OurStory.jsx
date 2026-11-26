@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 import { TransformationStrip } from "@/components/sections/about/TransformationStrip";
 
 export function OurStory() {
@@ -16,7 +15,7 @@ export function OurStory() {
       <Container className="relative">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[auto_1fr] lg:gap-16">
           {/* Case-file rail */}
-          <Reveal variant="up" className="lg:w-40">
+          <div className="lg:w-40">
             <div className="flex items-center gap-3 lg:flex-col lg:items-start lg:gap-0">
               <span className="flex size-2.5 shrink-0 rounded-full bg-accent" />
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-navy-500 lg:mt-4">
@@ -27,10 +26,10 @@ export function OurStory() {
               </p>
             </div>
             <div className="mt-6 hidden h-32 w-px bg-linear-to-b from-navy-950/15 to-transparent lg:block" />
-          </Reveal>
+          </div>
 
           <div>
-            <Reveal variant="up" delay={0.08}>
+            <div>
               <h2 className="max-w-3xl font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-navy-950 sm:text-[3.25rem] lg:text-[3.5rem]">
                 Junk cars are a{" "}
                 <span className="relative inline-block">
@@ -52,10 +51,10 @@ export function OurStory() {
                 </span>
                 .
               </h2>
-            </Reveal>
+            </div>
 
             <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-6 sm:grid-cols-2">
-              <Reveal variant="up" delay={0.16}>
+              <div>
                 <p className="text-[17px] leading-relaxed text-slate-600">
                   Most of what comes through dispatch has already stopped
                   being useful to its owner: seized, written off, or
@@ -63,9 +62,9 @@ export function OurStory() {
                   buys and tows it anyway: cars, trucks, vans, and SUVs
                   across Calgary and the surrounding Alberta communities.
                 </p>
-              </Reveal>
+              </div>
 
-              <Reveal variant="up" delay={0.22}>
+              <div>
                 <p className="text-[17px] leading-relaxed text-slate-600">
                   Every offer is priced against the vehicle you actually
                   have, meaning year, make, model, and condition, not
@@ -73,7 +72,7 @@ export function OurStory() {
                   included once a sale is accepted, and payment is made in
                   cash at pickup, not a cheque mailed out later.
                 </p>
-              </Reveal>
+              </div>
             </div>
           </div>
         </div>

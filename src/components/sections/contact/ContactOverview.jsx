@@ -1,22 +1,21 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/animations/Reveal";
 
 export function ContactOverview() {
   return (
     <section className="bg-navy-950 py-24 text-paper md:py-32">
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
-          <Reveal variant="up" className="lg:sticky lg:top-32 lg:self-start">
+          <div className="lg:sticky lg:top-32 lg:self-start">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-400">
               In Detail
             </p>
             <h2 className="mt-5 max-w-sm font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight sm:text-[2.75rem]">
               Get in Touch With Calgary&rsquo;s Top Cash For Cars Service
             </h2>
-          </Reveal>
+          </div>
 
           <div className="space-y-8 text-[17px] leading-relaxed text-slate-300">
-            <Reveal variant="up" delay={0.05}>
+            <div>
               <p>
                 Reaching Junk4Car Calgary is the first step toward
                 turning an unwanted vehicle into cash. Our team answers
@@ -24,9 +23,9 @@ export function ContactOverview() {
                 that actually fits your schedule, with clear
                 communication the whole way through, not a runaround.
               </p>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.1}>
+            <div>
               <p>
                 Call (403) 402-0423 and you&rsquo;ll reach a person, not a
                 menu of automated prompts. We&rsquo;ll ask about your
@@ -35,9 +34,9 @@ export function ContactOverview() {
                 offer we can, typically somewhere between $300 and
                 $10,000.
               </p>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.15}>
+            <div>
               <p>
                 Prefer not to call? The form above reaches the same
                 dispatch desk, and we aim to respond within two hours
@@ -47,9 +46,9 @@ export function ContactOverview() {
                 or how payment works, that&rsquo;s exactly what we&rsquo;re
                 here to walk you through.
               </p>
-            </Reveal>
+            </div>
 
-            <Reveal variant="up" delay={0.2}>
+            <div>
               <p>
                 Our office is at 41 Sage Bluff Close NW, Calgary, Alberta
                 T3R 0X6, so call ahead before visiting so the team can
@@ -57,7 +56,7 @@ export function ContactOverview() {
                 phone, email, or the form, expect the same thing: clear
                 answers and an offer priced to your actual vehicle.
               </p>
-            </Reveal>
+            </div>
           </div>
         </div>
       </Container>
