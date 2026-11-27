@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Car, Phone } from "lucide-react";
 import { PRIMARY_NAV } from "@/components/navigation/navData";
 import { NavDropdown } from "@/components/navigation/NavDropdown";
@@ -12,11 +11,15 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 24);
-  });
+  useEffect(() => {
+    function updateScrolled() {
+      setIsScrolled(window.scrollY > 24);
+    }
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = isMobileOpen ? "hidden" : "";
@@ -38,16 +41,12 @@ export function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-50">
         <div className="px-4 pt-4 sm:px-6 sm:pt-5 lg:px-10 xl:px-16">
-          <motion.div
-            animate={{
-              backgroundColor: isScrolled ? "var(--color-navy-950)" : "rgba(10,19,48,0)",
-              borderColor: isScrolled ? "var(--color-line-onDark)" : "rgba(251,250,247,0)",
-              boxShadow: isScrolled
-                ? "0 16px 40px -16px rgba(10,19,48,0.35)"
-                : "0 0px 0px 0px rgba(10,19,48,0)",
-            }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto flex max-w-[1400px] items-center justify-between rounded-full border px-4 py-2.5 sm:px-5"
+          <div
+            className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full border px-4 py-2.5 transition-[background-color,border-color,box-shadow] duration-300 ease-out sm:px-5 ${
+              isScrolled
+                ? "border-line-onDark bg-navy-950 shadow-[0_16px_40px_-16px_rgba(10,19,48,0.35)]"
+                : "border-transparent bg-transparent shadow-none"
+            }`}
           >
             <Link href="/" className="flex shrink-0 items-center gap-2.5">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent text-navy-950">
@@ -132,7 +131,7 @@ export function Navbar() {
                 </span>
               </button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </header>
 

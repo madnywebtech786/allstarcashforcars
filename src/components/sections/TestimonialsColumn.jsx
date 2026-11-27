@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 
 export function TestimonialsColumn({ className = "", reviews }) {
   return (
-    <div className={`flex flex-col gap-4 ${className}`}>
+    <div className={`flex flex-col items-center gap-4 ${className}`}>
       {reviews.map((review, i) => (
         <ReviewCard key={`${review.name}-${i}`} review={review} />
       ))}

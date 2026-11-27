@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown } from "lucide-react";
 
 export function Select({ label, name, options, placeholder = "Select (optional)", value, onChange }) {
@@ -10,12 +9,22 @@ export function Select({ label, name, options, placeholder = "Select (optional)"
   const [activeIndex, setActiveIndex] = useState(-1);
   const [rect, setRect] = useState(null);
   const [mounted, setMounted] = useState(false);
+  const [listMounted, setListMounted] = useState(false);
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
   const listId = useId();
   const selected = options.find((o) => o.value === value) ?? null;
 
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (open) {
+      setListMounted(true);
+      return;
+    }
+    const timeout = setTimeout(() => setListMounted(false), 160);
+    return () => clearTimeout(timeout);
+  }, [open]);
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -113,53 +122,49 @@ export function Select({ label, name, options, placeholder = "Select (optional)"
       </button>
 
       {mounted &&
+        listMounted &&
+        rect &&
         createPortal(
-          <AnimatePresence>
-            {open && rect && (
-              <motion.ul
-                id={listId}
-                data-select-list={listId}
-                role="listbox"
-                tabIndex={-1}
-                onKeyDown={handleListKeydown}
-                initial={{ opacity: 0, y: -6, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -6, scale: 0.98 }}
-                transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                style={{
-                  position: "fixed",
-                  top: rect.bottom + 8,
-                  left: rect.left,
-                  width: rect.width,
-                }}
-                className="z-100 origin-top overflow-hidden rounded-2xl border border-navy-950/10 bg-white py-1.5 shadow-[0_24px_48px_-16px_rgba(10,19,48,0.28)]"
-              >
-                {options.map((option, i) => {
-                  const isSelected = option.value === value;
-                  return (
-                    <li
-                      key={option.value || "empty"}
-                      role="option"
-                      aria-selected={isSelected}
-                      onMouseEnter={() => setActiveIndex(i)}
-                      onClick={() => {
-                        onChange(option.value);
-                        setOpen(false);
-                      }}
-                      className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-[14px] transition-colors ${
-                        i === activeIndex ? "bg-navy-950/4" : ""
-                      } ${isSelected ? "text-navy-950 font-medium" : "text-slate-600"}`}
-                    >
-                      {option.label}
-                      {isSelected && (
-                        <Check className="size-3.5 shrink-0 text-accent-hover" strokeWidth={2.5} />
-                      )}
-                    </li>
-                  );
-                })}
-              </motion.ul>
-            )}
-          </AnimatePresence>,
+          <ul
+            id={listId}
+            data-select-list={listId}
+            role="listbox"
+            tabIndex={-1}
+            onKeyDown={handleListKeydown}
+            style={{
+              position: "fixed",
+              top: rect.bottom + 8,
+              left: rect.left,
+              width: rect.width,
+              transform: open ? "translateY(0) scale(1)" : "translateY(-6px) scale(0.98)",
+              opacity: open ? 1 : 0,
+            }}
+            className="z-100 origin-top overflow-hidden rounded-2xl border border-navy-950/10 bg-white py-1.5 shadow-[0_24px_48px_-16px_rgba(10,19,48,0.28)] transition-[transform,opacity] duration-160 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          >
+            {options.map((option, i) => {
+              const isSelected = option.value === value;
+              return (
+                <li
+                  key={option.value || "empty"}
+                  role="option"
+                  aria-selected={isSelected}
+                  onMouseEnter={() => setActiveIndex(i)}
+                  onClick={() => {
+                    onChange(option.value);
+                    setOpen(false);
+                  }}
+                  className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-[14px] transition-colors ${
+                    i === activeIndex ? "bg-navy-950/4" : ""
+                  } ${isSelected ? "text-navy-950 font-medium" : "text-slate-600"}`}
+                >
+                  {option.label}
+                  {isSelected && (
+                    <Check className="size-3.5 shrink-0 text-accent-hover" strokeWidth={2.5} />
+                  )}
+                </li>
+              );
+            })}
+          </ul>,
           document.body,
         )}
     </div>

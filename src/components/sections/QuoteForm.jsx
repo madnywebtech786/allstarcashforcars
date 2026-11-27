@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { Select } from "@/components/ui/Select";
 
@@ -112,44 +111,38 @@ export function QuoteForm({ ticketNumber = "AB-04521", bare = false }) {
               />
             </button>
 
-            <AnimatePresence initial={false}>
-              {detailsOpen && (
-                <motion.div
-                  key="details"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className="grid grid-cols-2 gap-4 pb-5">
+            <div
+              className="grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{ gridTemplateRows: detailsOpen ? "1fr" : "0fr" }}
+            >
+              <div className="overflow-hidden">
+                <div className="grid grid-cols-2 gap-4 pb-5">
+                  <Select
+                    label="Vehicle condition"
+                    name="vehicle_condition"
+                    options={VEHICLE_CONDITION_OPTIONS}
+                    value={vehicleCondition}
+                    onChange={setVehicleCondition}
+                  />
+                  <Select
+                    label="Ownership / paperwork"
+                    name="ownership_status"
+                    options={OWNERSHIP_OPTIONS}
+                    value={ownershipStatus}
+                    onChange={setOwnershipStatus}
+                  />
+                  <div className="col-span-2">
                     <Select
-                      label="Vehicle condition"
-                      name="vehicle_condition"
-                      options={VEHICLE_CONDITION_OPTIONS}
-                      value={vehicleCondition}
-                      onChange={setVehicleCondition}
+                      label="Preferred pickup timing"
+                      name="pickup_timing"
+                      options={PICKUP_TIMING_OPTIONS}
+                      value={pickupTiming}
+                      onChange={setPickupTiming}
                     />
-                    <Select
-                      label="Ownership / paperwork"
-                      name="ownership_status"
-                      options={OWNERSHIP_OPTIONS}
-                      value={ownershipStatus}
-                      onChange={setOwnershipStatus}
-                    />
-                    <div className="col-span-2">
-                      <Select
-                        label="Preferred pickup timing"
-                        name="pickup_timing"
-                        options={PICKUP_TIMING_OPTIONS}
-                        value={pickupTiming}
-                        onChange={setPickupTiming}
-                      />
-                    </div>
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Tear-line separating the intake fields from the submit action, like a ticket stub */}
@@ -185,14 +178,9 @@ export function QuoteForm({ ticketNumber = "AB-04521", bare = false }) {
       {card}
 
       {/* Ambient offer badge, anchored to the ticket like a stamped corner */}
-      <motion.div
-        initial={{ opacity: 0, y: 10, rotate: -6 }}
-        animate={{ opacity: 1, y: 0, rotate: -6 }}
-        transition={{ delay: 0.6, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute -right-4 -top-4 hidden select-none items-center gap-1.5 rounded-full border border-navy-950/10 bg-accent px-4 py-2 font-mono text-[11px] font-medium text-navy-950 shadow-lg sm:flex"
-      >
+      <div className="absolute -right-4 -top-4 hidden -rotate-6 select-none items-center gap-1.5 rounded-full border border-navy-950/10 bg-accent px-4 py-2 font-mono text-[11px] font-medium text-navy-950 shadow-lg sm:flex">
         $300–$10,000
-      </motion.div>
+      </div>
     </div>
   );
 }
